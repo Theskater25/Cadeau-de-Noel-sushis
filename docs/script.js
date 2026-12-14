@@ -152,6 +152,10 @@ function installMusicPlayer() {
   audio.addEventListener("error", () => {
     musicStatus.textContent = "Le fichier audio est introuvable ou ne peut pas être lu.";
   });
+
+  audio.play().catch(() => {
+    musicStatus.textContent = "Le navigateur bloque le démarrage automatique. Appuie sur « Écouter la musique ».";
+  });
 }
 
 function openGift(gift) {
@@ -201,3 +205,4 @@ form.addEventListener("submit", async event => {
     submitButton.disabled = false;
   }
 });
+
